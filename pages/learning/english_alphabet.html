@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fripy - Learn English Alphabet</title>
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <style>
+        .english-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 25px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .letter-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            box-shadow: 5px 5px 15px #d1d1d1, -5px -5px 15px #ffffff;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 20px #d1d1d1, -8px -8px 20px #ffffff;
+        }
+
+        .letter-char {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #2563EB;
+            margin-bottom: 5px;
+            transition: transform 0.3s;
+        }
+
+        .letter-details {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            left: 0;
+        }
+
+        /* Active State (Clicked) */
+        .letter-card.active .letter-char {
+            transform: translateY(-20px) scale(0.7);
+        }
+
+        .letter-card.active .letter-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-word {
+            font-size: 1.5rem;
+            color: #1F2937;
+            font-weight: bold;
+            display: block;
+        }
+
+        .letter-emoji {
+            font-size: 2.5rem;
+            margin-top: 5px;
+            display: block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="../../assets/images/fripy/fripy-main.png" alt="Fripy">
+                <span>فريبي / Fripy</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="english.html" class="nav-link">← Back / رجوع</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container section">
+
+        <div class="section-header">
+            <h1 class="section-title">English Alphabet<br>الحروف الإنجليزية</h1>
+            <p class="section-subtitle">Click the letter to hear it!<br>اضغط على الحرف لتسمع صوته</p>
+        </div>
+
+        <div class="english-grid">
+            <!-- Will be populated by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const englishData = [
+            { char: 'A', word: 'Apple', example: '🍎', sound: 'A for Apple' },
+            { char: 'B', word: 'Ball', example: '⚽', sound: 'B for Ball' },
+            { char: 'C', word: 'Cat', example: '🐱', sound: 'C for Cat' },
+            { char: 'D', word: 'Dog', example: '🐶', sound: 'D for Dog' },
+            { char: 'E', word: 'Elephant', example: '🐘', sound: 'E for Elephant' },
+            { char: 'F', word: 'Fish', example: '🐟', sound: 'F for Fish' },
+            { char: 'G', word: 'Giraffe', example: '🦒', sound: 'G for Giraffe' },
+            { char: 'H', word: 'House', example: '🏠', sound: 'H for House' },
+            { char: 'I', word: 'Ice Cream', example: '🍦', sound: 'I for Ice Cream' },
+            { char: 'J', word: 'Juice', example: '🧃', sound: 'J for Juice' },
+            { char: 'K', word: 'Kite', example: '🪁', sound: 'K for Kite' },
+            { char: 'L', word: 'Lion', example: '🦁', sound: 'L for Lion' },
+            { char: 'M', word: 'Moon', example: '🌙', sound: 'M for Moon' },
+            { char: 'N', word: 'Nose', example: '👃', sound: 'N for Nose' },
+            { char: 'O', word: 'Orange', example: '🍊', sound: 'O for Orange' },
+            { char: 'P', word: 'Pencil', example: '✏️', sound: 'P for Pencil' },
+            { char: 'Q', word: 'Queen', example: '👑', sound: 'Q for Queen' },
+            { char: 'R', word: 'Rabbit', example: '🐇', sound: 'R for Rabbit' },
+            { char: 'S', word: 'Sun', example: '☀️', sound: 'S for Sun' },
+            { char: 'T', word: 'Tree', example: '🌳', sound: 'T for Tree' },
+            { char: 'U', word: 'Umbrella', example: '☂️', sound: 'U for Umbrella' },
+            { char: 'V', word: 'Van', example: '🚐', sound: 'V for Van' },
+            { char: 'W', word: 'Water', example: '💧', sound: 'W for Water' },
+            { char: 'X', word: 'Xylophone', example: '🎹', sound: 'X for Xylophone' },
+            { char: 'Y', word: 'Yellow', example: '💛', sound: 'Y for Yellow' },
+            { char: 'Z', word: 'Zebra', example: '🦓', sound: 'Z for Zebra' }
+        ];
+
+        const gridContainer = document.querySelector('.english-grid');
+
+        englishData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'letter-card';
+            card.innerHTML = `
+                <div class="letter-char">${item.char}</div>
+                <div class="letter-details">
+                    <span class="letter-word">${item.word}</span>
+                    <span class="letter-emoji">${item.example}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.letter-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                speakEnglish(item.sound);
+            });
+
+            gridContainer.appendChild(card);
+        });
+
+        function speakEnglish(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fripy - Learn English / تعلم الإنجليزية</title>
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-container">
+      <div class="nav-logo">
+        <img src="../../assets/images/fripy/fripy-main.png" alt="Fripy">
+        <span>فريبي / Fripy</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../../index.html" class="nav-link">Home / الرئيسية ←</a></li>
+        <li><a href="../progress.html" class="nav-link">Progress / إنجازاتي</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container section">
+
+    <!-- Header -->
+    <div class="section-header">
+      <div id="fripy-character" style="margin-bottom: 20px; display: inline-block;">
+        <img src="../../assets/images/fripy/fripy-encouraging.png" alt="Fripy"
+          style="width: 150px; height: auto; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.12));">
+      </div>
+
+      <h1 class="section-title">🌍 Learn English<br>تعلم اللغة الإنجليزية</h1>
+      <p class="section-subtitle">
+        Repeat with me... Great job!<br>
+        كرر معي... عمل رائع!
+      </p>
+      <div class="section-decoration"></div>
+    </div>
+
+    <!-- Level Selection -->
+    <section style="margin-bottom: 40px;">
+      <div class="flex-center gap-md" style="flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="showLevel('beginner')">
+          Beginner / مبتدئ
+        </button>
+        <button class="btn btn-secondary" onclick="showLevel('starter')">
+          Starter / ابتدائي
+        </button>
+        <button class="btn btn-primary" onclick="showLevel('explorer')">
+          Explorer / مستكشف
+        </button>
+      </div>
+    </section>
+
+    <!-- Level: Beginner -->
+    <div id="level-beginner" class="level-section">
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">Beginner Level / المستوى المبتدئ</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Alphabet -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--gradient-primary); font-size: 1.5rem;">ABC</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Alphabet</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">الأبجدية الإنجليزية</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.9rem;">Learn A to Z with Fripy!</p>
+            <button class="btn btn-primary btn-small" style="width: 100%; margin-top: 15px;"
+              onclick="window.location.href='english_alphabet.html'">
+              Start Learning / ابدأ التعلم
+            </button>
+          </div>
+        </div>
+
+
+
+        <!-- Numbers -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon"
+              style="background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%); font-size: 1.5rem;">123</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Numbers</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">الأرقام</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.9rem;">Count from 1 to 20!</p>
+            <button class="btn btn-primary btn-small" style="width: 100%; margin-top: 15px;"
+              onclick="window.location.href='english_numbers.html'">
+              Start Counting / ابدأ العد
+            </button>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon"
+              style="background: linear-gradient(135deg, #EC4899 0%, #A855F7 100%); font-size: 1.5rem;">🎨</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Colors</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">الألوان</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.9rem;">Red, Blue, Green, Yellow...</p>
+            <button class="btn btn-primary btn-small" style="width: 100%; margin-top: 15px;"
+              onclick="window.location.href='english_colors.html'">
+              Start Coloring / ابدأ التلوين
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: 30px; color: var(--color-gray-600);">
+        More lessons coming soon... / المزيد من الدروس قريباً
+      </p>
+    </div>
+
+    <!-- Level: Starter (initially hidden) -->
+    <div id="level-starter" class="level-section" style="display: none;">
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">Starter Level / المستوى الابتدائي</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--color-gray-400); font-size: 1.5rem;">💬</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Daily Expressions</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="badge badge-locked">قريباً / Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level: Explorer (initially hidden) -->
+    <div id="level-explorer" class="level-section" style="display: none;">
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">Explorer Level / مستوى المستكشف</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--color-gray-400); font-size: 1.5rem;">📚</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Short Stories</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="badge badge-locked">قريباً / Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Summary -->
+    <section style="margin-top: 60px;">
+      <div class="card" style="max-width: 700px; margin: 0 auto; background: var(--gradient-cool); color: white;">
+        <h3 style="color: white; margin-bottom: 20px; text-align: center;">
+          📊 Your English Progress / تقدمك في الإنجليزية
+        </h3>
+
+        <div class="progress-bar" style="height: 20px; background: rgba(255,255,255,0.3);">
+          <div class="progress-fill" id="english-progress" style="width: 0%; background: white;"></div>
+        </div>
+
+        <p style="text-align: center; margin-top: 15px; color: white; font-size: 1.1rem;">
+          <span id="english-completed">0</span> / 15 lessons completed
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Games Preview -->
+    <section style="margin-top: 60px;">
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">🎮 Interactive Activities / أنشطة تفاعلية</h2>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card" style="text-align: center;">
+          <h3 style="margin-bottom: 15px;">Match the Sound</h3>
+          <p>قريباً / Coming Soon</p>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <h3 style="margin-bottom: 15px;">Choose the Picture</h3>
+          <p>قريباً / Coming Soon</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="../../js/utils.js"></script>
+  <script src="../../js/fripy-character.js"></script>
+  <script src="../../js/progress-tracker.js"></script>
+
+  <script>
+    // Initialize Fripy
+    fripy.init('fripy-character');
+    setTimeout(() => fripy.wave(), 500);
+
+    // Show level function
+    function showLevel(levelName) {
+      document.querySelectorAll('.level-section').forEach(section => {
+        section.style.display = 'none';
+      });
+      document.getElementById('level-' + levelName).style.display = 'block';
+    }
+
+    // Update progress
+    const completed = progressTracker.data.learning.english.completed.length;
+    const total = progressTracker.data.learning.english.total;
+    const percentage = (completed / total) * 100;
+
+    document.getElementById('english-completed').textContent = completed;
+    document.getElementById('english-progress').style.width = percentage + '%';
+
+    // Handle lesson completion
+    document.querySelectorAll('.btn-complete').forEach(button => {
+      const courseId = parseInt(button.dataset.courseId);
+      const isCompleted = progressTracker.isCompleted('english', courseId);
+
+      if (isCompleted) {
+        button.textContent = '✓ Completed / مكتمل';
+        button.classList.remove('btn-primary');
+        button.classList.add('btn-success');
+        button.disabled = true;
+      }
+
+      button.addEventListener('click', function () {
+        const success = progressTracker.completeLesson('english', courseId);
+
+        if (success) {
+          fripy.showEncouragement();
+          playSuccessSound();
+
+          this.textContent = '✓ Completed / مكتمل';
+          this.classList.remove('btn-primary');
+          this.classList.add('btn-success');
+          this.disabled = true;
+
+          // Update progress
+          const newCompleted = progressTracker.data.learning.english.completed.length;
+          const newPercentage = (newCompleted / total) * 100;
+          document.getElementById('english-completed').textContent = newCompleted;
+          document.getElementById('english-progress').style.width = newPercentage + '%';
+
+          showToast('Great job! Lesson completed! / رائع! درس مكتمل', 'success');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

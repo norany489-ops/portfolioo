@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fripy - تعلم الألوان / Learn Arabic Colors</title>
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <style>
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 25px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            aspect-ratio: 0.85;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .color-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        .color-swatch {
+            flex: 2;
+            width: 100%;
+            transition: transform 0.5s;
+        }
+
+        .color-card:hover .color-swatch {
+            transform: scale(1.1);
+        }
+
+        .color-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .color-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 5px;
+            font-family: 'Tahoma', sans-serif;
+        }
+
+        .color-sub {
+            font-size: 1rem;
+            color: #666;
+            font-family: sans-serif;
+        }
+
+        /* Active State (Clicked) */
+        .color-card.active {
+            box-shadow: 0 0 0 4px var(--color-primary);
+        }
+
+        .color-card.active .color-name {
+            color: var(--color-primary);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="../../assets/images/fripy/fripy-main.png" alt="Fripy">
+                <span>فريبي / Fripy</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html" class="nav-link">← الرئيسية / Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container section">
+
+        <div class="section-header">
+            <h1 class="section-title">الألوان<br>Colors</h1>
+            <p class="section-subtitle">اضغط لتسمع اسم اللون!<br>Click to hear the color!</p>
+        </div>
+
+        <div class="colors-grid">
+            <!-- Will be populated by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const colorsData = [
+            { name: 'أحمر', sub: 'Red', hex: '#EF4444' },
+            { name: 'أزرق', sub: 'Blue', hex: '#3B82F6' },
+            { name: 'أخضر', sub: 'Green', hex: '#10B981' },
+            { name: 'أصفر', sub: 'Yellow', hex: '#F59E0B' },
+            { name: 'برتقالي', sub: 'Orange', hex: '#F97316' },
+            { name: 'بنفسجي', sub: 'Purple', hex: '#8B5CF6' },
+            { name: 'وردي', sub: 'Pink', hex: '#EC4899' },
+            { name: 'أسود', sub: 'Black', hex: '#111827' },
+            { name: 'أبيض', sub: 'White', hex: '#F9FAFB', border: true },
+            { name: 'رمادي', sub: 'Gray', hex: '#6B7280' },
+            { name: 'بني', sub: 'Brown', hex: '#92400E' },
+            { name: 'سماوي', sub: 'Cyan', hex: '#06B6D4' },
+            { name: 'ذهبي', sub: 'Gold', hex: '#FFD700' },
+            { name: 'فضي', sub: 'Silver', hex: '#C0C0C0' }
+        ];
+
+        const gridContainer = document.querySelector('.colors-grid');
+
+        colorsData.forEach(color => {
+            const card = document.createElement('div');
+            card.className = 'color-card';
+
+            // Add border for light colors
+            const swatchStyle = `background: ${color.hex};${color.border ? ' border-bottom: 1px solid #eee;' : ''}`;
+
+            card.innerHTML = `
+                <div class="color-swatch" style="${swatchStyle}"></div>
+                <div class="color-info">
+                    <span class="color-name">${color.name}</span>
+                    <span class="color-sub">${color.sub}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.color-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                speakArabicColor(color.name);
+            });
+
+            gridContainer.appendChild(card);
+        });
+
+        function speakArabicColor(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA';
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+
+</html>

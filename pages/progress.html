@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fripy - لوحة الإنجازات / Progress Board</title>
+  
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-container">
+      <div class="nav-logo">
+        <img src="../assets/images/fripy/fripy-main.png" alt="Fripy">
+        <span>فريبي / Fripy</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">← الرئيسية / Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container section">
+    
+    <!-- Header with Celebrating Fripy -->
+    <div class="section-header">
+      <div id="fripy-character" style="margin-bottom: 20px; display: inline-block;">
+        <img src="../assets/images/fripy/fripy-celebrating.png" alt="Fripy Celebrating" 
+             style="width: 180px; height: auto; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.12));">
+      </div>
+      
+      <h1 class="section-title">🏆 لوحة الإنجازات<br>Progress Board</h1>
+      <p class="section-subtitle">
+        كل شيء أنجزته هنا! فخورين بيك! 🌟<br>
+        Everything you've accomplished is here! We're proud of you!
+      </p>
+      <div class="section-decoration"></div>
+    </div>
+
+    <!-- Stats Dashboard (Notebook Style) -->
+    <section style="margin-bottom: 60px;">
+      <div class="card" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 3px solid #FBBF24; box-shadow: 0 8px 30px rgba(251, 191, 36, 0.3);">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h2 style="font-size: 2rem; color: var(--color-gray-900); margin-bottom: 10px;">
+            📔 كشكول الإنجازات / Achievement Notebook
+          </h2>
+          <p style="color: var(--color-gray-700);">Your amazing journey with Fripy!</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card hover-grow" style="background: white;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">📹</div>
+            <span class="stat-value" id="stat-videos-count">0</span>
+            <span class="stat-label">فيديوهات مكتملة<br>Videos Completed</span>
+          </div>
+          
+          <div class="stat-card hover-grow" style="background: white;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🔥</div>
+            <span class="stat-value" id="stat-streak-count">0</span>
+            <span class="stat-label">أيام متتالية<br>Day Streak</span>
+          </div>
+          
+          <div class="stat-card hover-grow" style="background: white;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">⭐</div>
+            <span class="stat-value" id="stat-exercises-count">0</span>
+            <span class="stat-label">تمارين مكتملة<br>Exercises Done</span>
+          </div>
+          
+          <div class="stat-card hover-grow" style="background: white;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🏅</div>
+            <span class="stat-value" id="stat-badges-count">0</span>
+            <span class="stat-label">شارات محققة<br>Badges Earned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Progress -->
+    <section style="margin-bottom: 60px;">
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">📊 التقدم في كل قسم / Progress in Each Section</h2>
+      </div>
+      
+      <div class="grid grid-3">
+        <!-- Reflexes Progress -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--gradient-primary);">⚡</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">الانعكاسات</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">Reflexes</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="progress-bar" style="margin: 15px 0;">
+              <div class="progress-fill" id="progress-reflexes-bar" style="width: 0%"></div>
+            </div>
+            <p style="text-align: center; font-weight: 600; color: var(--color-primary);">
+              <span id="reflexes-completed">0</span> / 20
+            </p>
+          </div>
+        </div>
+
+        <!-- Arabic Progress -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--gradient-warm);">📚</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">العربية</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">Arabic</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="progress-bar" style="margin: 15px 0;">
+              <div class="progress-fill" id="progress-arabic-bar" style="width: 0%"></div>
+            </div>
+            <p style="text-align: center; font-weight: 600; color: var(--color-secondary-dark);">
+              <span id="arabic-completed">0</span> / 15
+            </p>
+          </div>
+        </div>
+
+        <!-- English Progress -->
+        <div class="card hover-lift">
+          <div class="card-header">
+            <div class="card-icon" style="background: var(--gradient-cool);">🌍</div>
+            <div>
+              <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">الإنجليزية</h3>
+              <p style="font-size: 0.85rem; color: var(--color-gray-500); margin: 5px 0 0;">English</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="progress-bar" style="margin: 15px 0;">
+              <div class="progress-fill" id="progress-english-bar" style="width: 0%"></div>
+            </div>
+            <p style="text-align: center; font-weight: 600; color: var(--color-accent-cyan);">
+              <span id="english-completed">0</span> / 15
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badge Collection -->
+    <section>
+      <div class="section-header">
+        <h2 style="font-size: 2rem;">🏆 مجموعة الشارات / Badge Collection</h2>
+        <p class="section-subtitle">الشارات اللي حصلت عليها / Badges you've earned</p>
+      </div>
+      
+      <div id="badges-container" class="grid grid-4">
+        <!-- Badges will be dynamically inserted here -->
+      </div>
+      
+      <div id="no-badges" style="text-align: center; padding: 40px;">
+        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;">🏅</div>
+        <h3 style="color: var(--color-gray-600);">لسه ما فيه شارات / No badges yet</h3>
+        <p style="color: var(--color-gray-500); margin-top: 10px;">
+          أكمل التمارين عشان تحصل على شارات! / Complete exercises to earn badges!
+        </p>
+      </div>
+    </section>
+
+    <!-- Motivational Message from Fripy -->
+    <section style="margin-top: 60px;">
+      <div class="card" style="background: var(--gradient-rainbow); color: white; max-width: 700px; margin: 0 auto; text-align: center;">
+        <img src="../assets/images/fripy/fripy-main.png" alt="Fripy" 
+             style="width: 120px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));">
+        
+        <h3 style="color: white; font-size: 1.5rem; margin-bottom: 15px;">
+          💜 رسالة من فريبي / Message from Fripy
+        </h3>
+        
+        <p id="fripy-motivation" style="color: white; font-size: 1.2rem; line-height: 1.8; font-weight: 600;">
+          "أنت بتعمل شغل رائع! كل يوم معايا بتتطور أكتر. أنا فخور بيك جداً!"
+        </p>
+        
+        <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-top: 15px;">
+          "You're doing amazing work! Every day with me you're improving more. I'm so proud of you!"
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/fripy-character.js"></script>
+  <script src="../js/progress-tracker.js"></script>
+  
+  <script>
+    // Initialize Fripy
+    fripy.init('fripy-character');
+    
+    // Get all stats
+    const stats = progressTracker.getStats();
+    const data = progressTracker.data;
+    
+    // Update stat counters with animation
+    animateCounter(document.getElementById('stat-videos-count'), stats.videos, 1500);
+    animateCounter(document.getElementById('stat-streak-count'), stats.streak, 1500);
+    animateCounter(document.getElementById('stat-exercises-count'), stats.exercises, 1500);
+    animateCounter(document.getElementById('stat-badges-count'), stats.badges, 1500);
+    
+    // Update section progress
+    const reflexCompleted = data.reflexes.completed.length;
+    const arabicCompleted = data.learning.arabic.completed.length;
+    const englishCompleted = data.learning.english.completed.length;
+    
+    document.getElementById('reflexes-completed').textContent = reflexCompleted;
+    document.getElementById('arabic-completed').textContent = arabicCompleted;
+    document.getElementById('english-completed').textContent = englishCompleted;
+    
+    setTimeout(() => {
+      document.getElementById('progress-reflexes-bar').style.width = stats.reflexProgress + '%';
+      document.getElementById('progress-arabic-bar').style.width = stats.arabicProgress + '%';
+      document.getElementById('progress-english-bar').style.width = stats.englishProgress + '%';
+    }, 200);
+    
+    // Display badges
+    const badgesContainer = document.getElementById('badges-container');
+    const noBadges = document.getElementById('no-badges');
+    
+    if (data.badges.length > 0) {
+      noBadges.style.display = 'none';
+      
+      data.badges.forEach((badge, index) => {
+        const badgeCard = document.createElement('div');
+        badgeCard.className = 'achievement-badge scale-in';
+        badgeCard.style.animationDelay = (index * 0.1) + 's';
+        badgeCard.innerHTML = `
+          <div class="achievement-icon">${badge.icon}</div>
+          <div class="achievement-title">${badge.name}<br><span style="font-size: 0.85rem; opacity: 0.8;">${badge.nameEn}</span></div>
+          <p style="font-size: 0.8rem; color: var(--color-gray-600); margin-top: 5px;">${badge.description}</p>
+        `;
+        badgesContainer.appendChild(badgeCard);
+      });
+    } else {
+      badgesContainer.style.display = 'none';
+    }
+    
+    // Random motivational message
+    const motivations = [
+      "أنت بتعمل شغل رائع! كل يوم معايا بتتطور أكتر. أنا فخور بيك جداً!",
+      "واو! شايف التقدم اللي عملته؟ استمر كده، أنت نجم!",
+      "كل تمرين بتعمله بيقويك أكتر! أنا معاك دايماً!",
+      "ما شاء الله عليك! استمرارك هو سر نجاحك!"
+    ];
+    
+    if (stats.videos > 0) {
+      const randomMsg = motivations[Math.floor(Math.random() * motivations.length)];
+      document.getElementById('fripy-motivation').textContent = randomMsg;
+    }
+    
+    // Celebration animation on load
+    setTimeout(() => {
+      fripy.jump();
+    }, 1000);
+  </script>
+</body>
+</html>

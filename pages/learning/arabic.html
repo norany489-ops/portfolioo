@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Arabic Learning Component</title>
+    <style>
+        .arabic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            /* Larger cards */
+            gap: 25px;
+            padding: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .letter-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            box-shadow: 5px 5px 15px #d1d1d1, -5px -5px 15px #ffffff;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 8px 8px 20px #d1d1d1, -8px -8px 20px #ffffff;
+        }
+
+        .letter-char {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #2563EB;
+            margin-bottom: 5px;
+            transition: transform 0.3s;
+        }
+
+        .letter-details {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            left: 0;
+        }
+
+        /* Active State (Clicked) */
+        .letter-card.active .letter-char {
+            transform: translateY(-20px) scale(0.7);
+        }
+
+        .letter-card.active .letter-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-word {
+            font-size: 1.8rem;
+            color: #1F2937;
+            font-weight: bold;
+            display: block;
+        }
+
+        .letter-emoji {
+            font-size: 2.5rem;
+            margin-top: 5px;
+            display: block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Copy this HTML into your 'Learn Arabic' page -->
+    <div class="arabic-grid">
+        <!-- Will be populated by JS -->
+    </div>
+
+    <script>
+        // Data for letters - Alif, Baa, Taa specifically requested
+        const arabicData = [
+            { char: 'أ', word: 'أسد', example: '🦁', sound: 'ألف.. أسد' },
+            { char: 'ب', word: 'بطة', example: '🦆', sound: 'باء.. بطة' },
+            { char: 'ت', word: 'تفاحة', example: '🍎', sound: 'تاء.. تفاحة' },
+            // Add more as needed
+            { char: 'ث', word: 'ثعلب', example: '🦊', sound: 'ثاء.. ثعلب' },
+            { char: 'ج', word: 'جمل', example: '�', sound: 'جيم.. جمل' }
+        ];
+
+        const gridContainer = document.querySelector('.arabic-grid');
+
+        arabicData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'letter-card';
+            card.innerHTML = `
+                <div class="letter-char">${item.char}</div>
+                <div class="letter-details">
+                    <span class="letter-word">${item.word}</span>
+                    <span class="letter-emoji">${item.example}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', () => {
+                // Reset others
+                document.querySelectorAll('.letter-card').forEach(c => c.classList.remove('active'));
+
+                // Activate this one
+                card.classList.add('active');
+
+                // Play Sound
+                speakArabic(item.sound);
+            });
+
+            gridContainer.appendChild(card);
+        });
+
+        function speakArabic(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA'; // Set language to Arabic
+            utterance.rate = 0.8;     // Slightly slower for learning
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+
+</html>

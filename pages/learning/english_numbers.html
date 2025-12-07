@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fripy - Learn Numbers 1-100</title>
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <style>
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .number-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 15px;
+            box-shadow: 5px 5px 15px #d1d1d1, -5px -5px 15px #ffffff;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 8px 8px 20px #d1d1d1, -8px -8px 20px #ffffff;
+            z-index: 2;
+        }
+
+        .number-val {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #10B981;
+            /* Green theme for numbers */
+            transition: transform 0.3s;
+        }
+
+        /* Active State (Clicked) */
+        .number-card.active {
+            background: #10B981;
+        }
+
+        .number-card.active .number-val {
+            color: white;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 600px) {
+            .numbers-grid {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .number-val {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="../../assets/images/fripy/fripy-main.png" alt="Fripy">
+                <span>فريبي / Fripy</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="english.html" class="nav-link">← Back / رجوع</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container section">
+
+        <div class="section-header">
+            <h1 class="section-title">Numbers 1-100<br>الأرقام من 1 إلى 100</h1>
+            <p class="section-subtitle">Click to hear the number!<br>اضغط لتسمع الرقم!</p>
+        </div>
+
+        <div class="numbers-grid" id="numbers-grid">
+            <!-- Will be populated by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const gridContainer = document.getElementById('numbers-grid');
+
+        // Generate numbers 1 to 100
+        for (let i = 1; i <= 100; i++) {
+            const card = document.createElement('div');
+            card.className = 'number-card';
+            card.innerHTML = `<div class="number-val">${i}</div>`;
+
+            card.addEventListener('click', () => {
+                // Reset styling
+                document.querySelectorAll('.number-card').forEach(c => c.classList.remove('active'));
+
+                // Activate
+                card.classList.add('active');
+
+                // Speak
+                speakNumber(i.toString());
+            });
+
+            gridContainer.appendChild(card);
+        }
+
+        function speakNumber(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+
+</html>

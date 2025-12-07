@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fripy - تعلم الأرقام العربية / Learn Arabic Numbers</title>
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <style>
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .number-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 15px;
+            box-shadow: 5px 5px 15px #d1d1d1, -5px -5px 15px #ffffff;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 8px 8px 20px #d1d1d1, -8px -8px 20px #ffffff;
+            z-index: 2;
+        }
+
+        .number-val {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #10B981;
+            transition: transform 0.3s;
+            font-family: 'Tahoma', sans-serif;
+            /* Better for Arabic numbers if needed */
+        }
+
+        /* Active State (Clicked) */
+        .number-card.active {
+            background: #10B981;
+        }
+
+        .number-card.active .number-val {
+            color: white;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="../../assets/images/fripy/fripy-main.png" alt="Fripy">
+                <span>فريبي / Fripy</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../../index.html" class="nav-link">← الرئيسية / Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container section">
+
+        <div class="section-header">
+            <h1 class="section-title">الأرقام العربية<br>Arabic Numbers</h1>
+            <p class="section-subtitle">اضغط لتسمع الرقم!<br>Click to hear the number!</p>
+        </div>
+
+        <div class="numbers-grid" id="numbers-grid">
+            <!-- Will be populated by JS -->
+        </div>
+
+    </main>
+
+    <script>
+        const gridContainer = document.getElementById('numbers-grid');
+
+        // Arabic Numbers Mapping (0-9)
+        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+        function toArabicNum(n) {
+            return n.toString().replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // Generate numbers 1 to 100
+        for (let i = 1; i <= 100; i++) {
+            const card = document.createElement('div');
+            card.className = 'number-card';
+
+            // Generate standard Arabic numerals (1, 2, 3...) or Eastern Arabic (١, ٢, ٣...)
+            // Standard user request usually implies seeing "1" but hearing "Wahid". 
+            // However, "Arabic Numbers" visually usually means Eastern Arabic numerals in educational contexts.
+            // Let's show BOTH for clarity or just Standard if safe. 
+            // Given "Fripy" context seems modern/mixed, I'll use Standard (1,2,3) but speech is Arabic.
+            // Wait, for an Arabic learning app, showing ١ ٢ ٣ is often preferred. 
+            // I will show the Eastern Arabic Numeral (١) and maybe the Western (1) small below it?
+            // User requested "Arabic Numbers", let's stick to Western numerals (1, 2, 3) which are used in most Arab countries (Maghreb) 
+            // EXCEPT Egypt/Levant use Eastern. 
+            // SAFEST BET: Show Western Digits (1, 2, 3) as they are universal, and users usually ask specifically for "Hindi numerals" if they want ١ ٢ ٣.
+            // ACTUALLY, "Numbers 1-100" in prompt was written "1 ل 100" using Western digits. I'll stick to Western digits to match the English side but speak Arabic.
+            // Update: I will show Western digits (1, 2, 3) to remain consistent unless asked.
+
+            card.innerHTML = `<div class="number-val">${toArabicNum(i)}</div>`;
+
+            card.addEventListener('click', () => {
+                // Reset styling
+                document.querySelectorAll('.number-card').forEach(c => c.classList.remove('active'));
+
+                // Activate
+                card.classList.add('active');
+
+                // Speak
+                speakArabicNumber(i);
+            });
+
+            gridContainer.appendChild(card);
+        }
+
+        function speakArabicNumber(number) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(number.toString());
+            utterance.lang = 'ar-SA';
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+
+</html>
